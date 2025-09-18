@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm Nang Viêm Phế Quản Phổi Ở Trẻ Em</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- General & Animated Background --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(-45deg, #e0f7fa, #e8eaf6, #ede7f6, #fce4ec);
+            background-size: 400% 400%;
+            animation: gradient-animation 20s ease infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Glassmorphism Header --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Accordion Styling & Animation --- */
+        .accordion-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .accordion-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), padding 0.6s ease;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 5000px;
+            padding: 1.5rem;
+        }
+        .accordion-header .plus-icon svg {
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .accordion-item.active .plus-icon svg {
+            transform: rotate(45deg);
+        }
+
+        /* --- Interactive Table & Watermark --- */
+        .interactive-row {
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .interactive-row:hover {
+            transform: scale(1.01);
+            background-color: #f5f8ff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: clamp(3rem, 12vw, 7rem);
+            font-weight: 800;
+            color: rgba(186, 196, 212, 0.25);
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+            z-index: 1;
+        }
+        .accordion-content > div > table {
+            position: relative;
+            z-index: 0;
+        }
+        .table-cell-content ul { list-style-position: inside; padding-left: 0.5rem; }
+        .table-cell-content ul li { margin-bottom: 0.5rem; }
+        .table-cell-content ul li ul { margin-top: 0.5rem; margin-left: 1rem; }
+
+        /* --- Animations & Utility --- */
+        #scrollToTopBtn {
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .initial-hidden {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .initial-hidden.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Pre-loader --- */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.7s ease;
+        }
+        .loader {
+            border: 8px solid #e5e7eb;
+            border-top: 8px solid #3b82f6;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Pre-loader -->
+    <div class="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-md sticky top-0 z-20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center space-x-4">
+                <div class="text-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="currentColor"><path d="M12.0001 2.00002C12.2531 1.99587 12.5032 2.0333 12.7411 2.11059C14.7111 2.70059 16.0001 4.59002 16.0001 6.65002V9.00002H18.0001C19.1046 9.00002 20.0001 9.89545 20.0001 11V13C20.0001 14.1046 19.1046 15 18.0001 15H16.0001V17C16.0001 19.2091 14.2091 21 12.0001 21C9.7909 21 8.00006 19.2091 8.00006 17V15H6.00006C4.89549 15 4.00006 14.1046 4.00006 13V11C4.00006 9.89545 4.89549 9.00002 6.00006 9.00002H8.00006V6.65002C8.00006 4.59002 9.28903 2.70059 11.259 2.11059C11.4969 2.0333 11.747 1.99587 12.0001 2.00002ZM12.0001 4.00002C11.1437 4.00133 10.3297 4.38072 9.79906 5.01002C9.40006 5.49002 10.0301 5.82002 10.2601 5.82002C10.636 5.81987 10.9992 5.67069 11.2701 5.41002C11.7001 5.05002 12.3001 5.05002 12.7301 5.41002C13.0009 5.67069 13.3642 5.81987 13.7401 5.82002C13.9701 5.82002 14.6001 5.49002 14.2001 5.01002C13.6703 4.38072 12.8563 4.00133 12.0001 4.00002Z"></path></svg>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Cẩm Nang Viêm Phế Quản Phổi Ở Trẻ Em</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 md:px-6 py-8">
+        <div id="accordion-container" class="space-y-4">
+            <!-- Data will be injected here by JavaScript -->
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="text-center py-8 px-4">
+        <p class="text-sm text-gray-600 font-bold initial-hidden">Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các hướng dẫn Y Khoa cập nhật.</p>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" class="fixed bottom-5 right-5 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 opacity-0 transform translate-y-4 z-30">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
+<script>
+    const theoryData = [
+        {
+            title: '1. Đại cương',
+            content: `
+                <div><div class="watermark">TEAMDRCAT</div>
+                <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                    <tbody>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Định nghĩa</td>
+                            <td class="px-6 py-4 table-cell-content">Là bệnh viêm các phế quản nhỏ, phế nang và các tổ chức xung quanh phế nang, xảy ra rải rác ở cả hai phổi. Bệnh gây rối loạn trao đổi khí, tắc nghẽn đường thở, dễ dẫn đến suy hô hấp và tử vong.</td>
+                        </tr>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Tình hình & Tầm quan trọng</td>
+                            <td class="px-6 py-4 table-cell-content">
+                                <ul>
+                                    <li>◈ Là bệnh thường gặp ở trẻ em.</li>
+                                    <li>◈ Là một trong những nguyên nhân chính gây tử vong ở trẻ nhỏ, đặc biệt là trẻ dưới 1 tuổi, sơ sinh và trẻ suy dinh dưỡng.</li>
+                                    <li>◈ Ở Việt Nam, trung bình mỗi năm một trẻ mắc nhiễm khuẩn hô hấp cấp từ 3-5 lần, trong đó có 1-2 lần là viêm phổi.</li>
+                                    <li>◈ Tử vong do viêm phổi chiếm 75% tử vong do các bệnh hô hấp và 30-35% tử vong chung ở trẻ em.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table></div>
+            `
+        },
+        {
+            title: '2. Nguyên nhân & Yếu tố thuận lợi',
+            content: `
+                <div><div class="watermark">TEAMDRCAT</div>
+                <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                    <tbody>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Nguyên nhân chính</td>
+                            <td class="px-6 py-4 table-cell-content">
+                                <ul>
+                                    <li><strong>Virus (chiếm 60-70%):</strong><ul><li>- Thường gặp: Virus hợp bào hô hấp (RSV), Cúm A, B, Á cúm 1, 2, 3, Adenovirus, Rhinovirus.</li><li>- Khác: Sởi, thủy đậu, quai bị.</li></ul></li>
+                                    <li><strong>Vi khuẩn:</strong><ul><li>- Thường gặp: Phế cầu (<em>Streptococcus pneumoniae</em>), <em>Hemophilus influenzae</em> (HI).</li><li>- Khác: Tụ cầu (<em>Staphylococcus</em>), Liên cầu (<em>Streptococcus</em>), <em>E. coli</em>, <em>Klebsiella pneumoniae</em>.</li></ul></li>
+                                    <li><strong>Vi khuẩn không điển hình (trẻ > 3 tuổi):</strong><ul><li>- <em>Mycoplasma pneumoniae</em> (hay gặp nhất), <em>Chlamydia pneumoniae</em>, <em>Legionella pneumonia</em>.</li></ul></li>
+                                    <li><strong>Nấm:</strong> <em>Candida albicans</em>.</li>
+                                    <li><strong>Ký sinh trùng:</strong> <em>Pneumocystis jirovecii</em> (trên cơ địa suy giảm miễn dịch).</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Yếu tố thuận lợi</td>
+                            <td class="px-6 py-4 table-cell-content">
+                                <ul>
+                                    <li><strong>Tuổi:</strong> Trẻ nhỏ dưới 1 tuổi, đặc biệt là trẻ sơ sinh.</li>
+                                    <li><strong>Thể trạng:</strong> Trẻ đẻ thiếu cân (<2500g), suy dinh dưỡng, còi xương, thiếu sữa mẹ. Cơ địa dị ứng.</li>
+                                    <li><strong>Bệnh mắc trước đó:</strong> Sau khi mắc sởi, ho gà, cúm. Các bệnh hô hấp mạn tính.</li>
+                                    <li><strong>Môi trường:</strong> Khí hậu lạnh, thời tiết thay đổi. Nhà ở chật chội, ẩm thấp, ô nhiễm (khói thuốc lá, bụi).</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table></div>
+            `
+        },
+        {
+            title: '3. Triệu chứng học',
+            content: `
+                <div><div class="watermark">TEAMDRCAT</div>
+                <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                    <tbody>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Khởi phát</td>
+                            <td class="px-6 py-4 table-cell-content"><ul><li>◈ Sốt nhẹ tăng dần hoặc sốt cao, mệt mỏi, quấy khóc, ăn kém.</li><li>◈ Viêm long đường hô hấp trên: ngạt mũi, chảy nước mũi, ho.</li><li>◈ Có thể có rối loạn tiêu hóa: nôn trớ, tiêu chảy.</li></ul></td>
+                        </tr>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Toàn phát</td>
+                            <td class="px-6 py-4 table-cell-content"><ul><li><strong>Nhiễm khuẩn:</strong> Sốt cao dao động, hoặc hạ thân nhiệt ở trẻ nhỏ; mệt mỏi, môi khô, lưỡi bẩn.</li><li><strong>Hô hấp:</strong><ul><li>- <strong>Ho:</strong> Ho khan hoặc ho có đờm.</li><li>- <strong>Thở nhanh (quan trọng):</strong><ul><li>▪︎ Trẻ < 2 tháng: ≥ 60 lần/phút.</li><li>▪︎ Trẻ 2-12 tháng: ≥ 50 lần/phút.</li><li>▪︎ Trẻ 1-5 tuổi: ≥ 40 lần/phút.</li></ul></li><li>- <strong>Khó thở:</strong> Cánh mũi phập phồng, đầu gật gù, rút lõm lồng ngực.</li><li>- <strong>Suy hô hấp nặng:</strong> Tím tái, rối loạn nhịp thở, cơn ngừng thở.</li></ul></li><li><strong>Thực thể tại phổi:</strong><ul><li>- <strong>Nghe phổi:</strong> Ran ẩm nhỏ hạt là dấu hiệu chính. Có thể kèm ran ẩm to hạt, ran rít, ran ngáy.</li><li>- <strong>Gõ:</strong> Thường không điển hình.</li></ul></li></ul></td>
+                        </tr>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Cận lâm sàng</td>
+                            <td class="px-6 py-4 table-cell-content"><ul><li><strong>X-quang tim phổi:</strong><ul><li>- Hình ảnh điển hình: Các đám mờ nhỏ, không đều, rải rác 2 phổi, chủ yếu ở rốn phổi và cạnh tim.</li><li>- Biến chứng: Ứ khí, xẹp phổi, tràn dịch màng phổi.</li></ul></li><li><strong>Công thức máu:</strong> Bạch cầu tăng, chủ yếu neutrophil (nhiễm khuẩn). BC bình thường/tăng nhẹ, ưu thế Lympho (nhiễm virus).</li><li><strong>Khí máu:</strong> Làm khi có suy hô hấp để đánh giá mức độ nặng.</li><li><strong>Tìm nguyên nhân:</strong> Cấy vi khuẩn, PCR virus từ dịch tỵ hầu, máu.</li></ul></td>
+                        </tr>
+                    </tbody>
+                </table></div>
+            `
+        },
+        {
+            title: '4. Chẩn đoán',
+            content: `
+                 <div><div class="watermark">TEAMDRCAT</div>
+                 <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                    <tbody>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Chẩn đoán xác định</td>
+                            <td class="px-6 py-4 table-cell-content">Dựa vào:<ul><li><strong>Lâm sàng:</strong> Trẻ ho, sốt kèm ít nhất một trong các dấu hiệu: thở nhanh, rút lõm lồng ngực. Nghe phổi có ran ẩm nhỏ hạt.</li><li><strong>X-quang:</strong> Có hình ảnh các nốt hoặc đám mờ rải rác ở hai phổi.</li></ul></td>
+                        </tr>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Chẩn đoán nguyên nhân</td>
+                            <td class="px-6 py-4 table-cell-content">Dựa vào dịch tễ, lứa tuổi, đặc điểm lâm sàng và các xét nghiệm vi sinh.</td>
+                        </tr>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Chẩn đoán phân biệt</td>
+                            <td class="px-6 py-4 table-cell-content">Viêm tiểu phế quản, Ho gà, Dị vật đường thở.</td>
+                        </tr>
+                    </tbody>
+                </table></div>
+            `
+        },
+        {
+            title: '5. Diễn biến & Biến chứng',
+            content: `
+                 <div><div class="watermark">TEAMDRCAT</div>
+                 <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                    <tbody>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Tiến triển & Tiên lượng</td>
+                            <td class="px-6 py-4 table-cell-content"><ul><li><strong>Thuận lợi:</strong> Nếu điều trị sớm và đúng, triệu chứng giảm sau 1-2 ngày và khỏi sau 5-7 ngày.</li><li><strong>Nặng:</strong> Ở trẻ sơ sinh, suy dinh dưỡng, còi xương hoặc do vi khuẩn độc lực mạnh, bệnh tiến triển nhanh, dễ suy hô hấp và tử vong.</li></ul></td>
+                        </tr>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Biến chứng</td>
+                            <td class="px-6 py-4 table-cell-content"><ul><li><strong>Hô hấp:</strong> Tràn khí, tràn dịch/mủ màng phổi; Xẹp phổi; Áp xe phổi.</li><li><strong>Toàn thân:</strong> Nhiễm trùng huyết.</li><li><strong>Tim mạch:</strong> Suy tim; Sốc, trụy mạch do thiếu oxy hoặc nhiễm trùng nặng.</li></ul></td>
+                        </tr>
+                    </tbody>
+                </table></div>
+            `
+        },
+        {
+            title: '6. Điều trị & Phòng bệnh',
+            content: `
+                 <div><div class="watermark">TEAMDRCAT</div>
+                 <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                    <tbody>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Nguyên tắc điều trị</td>
+                            <td class="px-6 py-4 table-cell-content"><ul><li>Chống nhiễm khuẩn.</li><li>Chống suy hô hấp.</li><li>Điều chỉnh rối loạn nước - điện giải, thăng bằng toan kiềm.</li><li>Điều trị các triệu chứng và biến chứng.</li></ul></td>
+                        </tr>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Điều trị kháng sinh</td>
+                            <td class="px-6 py-4 table-cell-content"><ul><li><strong>Viêm phổi nhẹ (ngoại trú):</strong><ul><li>- Trẻ < 5 tuổi: <strong>Amoxicillin</strong> uống (80-100 mg/kg/ngày) là lựa chọn đầu tay.</li><li>- Trẻ ≥ 5 tuổi (nghi <em>Mycoplasma</em>): Nhóm <strong>Macrolide</strong> (Azithromycin).</li></ul></li><li><strong>Viêm phổi nặng (nhập viện):</strong><ul><li>- Phác đồ ban đầu: <strong>Ampicillin</strong> + <strong>Gentamicin</strong>.</li><li>- Khi thất bại/nặng: <strong>Cephalosporin thế hệ 3</strong> (ví dụ: Ceftriaxone).</li><li>- Nghi tụ cầu: Oxacillin, Cloxacillin...</li></ul></li></ul></td>
+                        </tr>
+                        <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Chống suy hô hấp & Chăm sóc</td>
+                            <td class="px-6 py-4 table-cell-content"><ul><li><strong>Hô hấp:</strong> Đặt trẻ nơi thoáng mát, hút thông mũi họng. Thở oxy khi SpO2 < 90%. Đặt NKQ, thở máy nếu suy hô hấp nặng.</li><li><strong>Dinh dưỡng & Dịch:</strong> Bù đủ nước, điện giải. Đảm bảo cho trẻ ăn hoặc bú đủ, có thể qua sonde nếu cần.</li><li><strong>Chăm sóc khác:</strong> Theo dõi sát dấu hiệu sinh tồn. Xoay trở trẻ thường xuyên.</li></ul></td>
+                        </tr>
+                         <tr class="border-b interactive-row">
+                            <td class="px-6 py-4 w-1/4 font-semibold text-gray-700 bg-gray-50 align-top">Phòng bệnh</td>
+                            <td class="px-6 py-4 table-cell-content"><ul><li>Chăm sóc tốt sức khỏe bà mẹ khi mang thai.</li><li>Nuôi con bằng sữa mẹ, ăn dặm đầy đủ dinh dưỡng.</li><li><strong>Tiêm chủng đầy đủ theo lịch</strong> (Phế cầu, Hib, Sởi, Ho gà, Cúm).</li><li>Vệ sinh môi trường, vệ sinh tay, tránh khói thuốc lá.</li><li>Điều trị sớm các bệnh nhiễm khuẩn hô hấp khác.</li></ul></td>
+                        </tr>
+                    </tbody>
+                </table></div>
+            `
+        }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Pre-loader ---
+        const loaderWrapper = document.querySelector('.loader-wrapper');
+        window.addEventListener('load', () => {
+            loaderWrapper.style.opacity = '0';
+            setTimeout(() => {
+                loaderWrapper.style.display = 'none';
+            }, 700);
+        });
+
+        // --- Dynamic Content Injection ---
+        const accordionContainer = document.getElementById('accordion-container');
+        theoryData.forEach((item, index) => {
+            const accordionItem = document.createElement('div');
+            accordionItem.className = 'accordion-item bg-white rounded-lg shadow-md overflow-hidden initial-hidden';
+            accordionItem.innerHTML = `
+                <div class="accordion-header flex justify-between items-center p-4 md:p-6 cursor-pointer hover:bg-gray-100 transition-colors duration-300">
+                    <h2 class="text-xl font-bold text-blue-700">${item.title}</h2>
+                    <div class="plus-icon text-blue-600"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg></div>
+                </div>
+                <div class="accordion-content bg-gray-50 text-gray-700 text-base">${item.content}</div>
+            `;
+            accordionContainer.appendChild(accordionItem);
+        });
+
+        // --- Accordion functionality ---
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach((item, index) => {
+            const header = item.querySelector('.accordion-header');
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                accordionItems.forEach(otherItem => otherItem.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+            if (index === 0) {
+                 setTimeout(() => header.click(), 500);
+            }
+        });
+
+        // --- Scroll to top button functionality ---
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 200) {
+                scrollToTopBtn.classList.remove('opacity-0', 'translate-y-4');
+                scrollToTopBtn.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                scrollToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+                scrollToTopBtn.classList.add('opacity-0', 'translate-y-4');
+            }
+        });
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // --- Intersection Observer for scroll animations ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.initial-hidden').forEach(el => observer.observe(el));
+    });
+</script>
+
+</body>
+</html>
+
